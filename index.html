@@ -32,11 +32,11 @@ h3{font-size:19px;line-height:1.25}
 p{margin:0}
 :focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 max(4vw,18px)}
-.band{padding:clamp(44px,5.5vw,80px) 0}
+.band{padding:clamp(26px,3vw,44px) 0 clamp(44px,5.5vw,80px)}
 .alt{background:var(--bg2)}
 .kick{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-size:13.5px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
-.head p.lead{color:var(--mute);max-width:520px;margin-top:14px;font-size:17px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.head .kick:only-child{margin-bottom:0}.head p.lead{color:var(--mute);max-width:520px;margin-top:14px;font-size:17px}
 .lnk{display:inline-flex;align-items:center;gap:8px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:4px;transition:gap .3s,border-color .3s}
 .lnk:hover{gap:14px;border-color:var(--green)}
 .lnk svg{width:16px;height:16px}
@@ -429,7 +429,7 @@ html.light .map .m-bg{fill:#EAE3D8}html.light .map .m-rd{fill:#FFFFFF}html.light
 .rng input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--leaf);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:grab}
 .rng input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--leaf);outline-offset:3px}
 .rng-n{font-size:12.5px;color:var(--mute);margin-top:6px}
-.ph-hd.plain{background:transparent;padding-bottom:10px}
+.ph-hd.plain{background:transparent;padding-top:calc(76px + var(--ann) + 30px);padding-bottom:10px}@media(max-width:640px){.ph-hd.plain{padding-top:calc(68px + var(--ann) + 22px)}}
 .eyebrow{display:block;color:var(--green);font-size:13.5px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px}
 .demo{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mute);padding:12px 16px;border:1px dashed var(--line);border-radius:12px;margin-bottom:28px}
 .demo svg{width:18px;height:18px;color:var(--brass);flex:none}
@@ -541,7 +541,7 @@ html.light .map .m-bg{fill:#EAE3D8}html.light .map .m-rd{fill:#FFFFFF}html.light
 @media(max-width:640px){
 .fwa{display:none!important}
 .hero .duo{display:none}.hero .copy{padding-bottom:56px}.hero h1{font-size:clamp(33px,9.4vw,44px)}.hero .cta .btn{flex:1 1 auto}
-.band{padding:40px 0}.head{margin-bottom:26px;gap:14px}.head p.lead{font-size:15.5px}
+.band{padding:24px 0 40px}.head{margin-bottom:20px;gap:14px}.head p.lead{font-size:15.5px}
 .grid.snap{grid-auto-flow:column;grid-auto-columns:74%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(4vw,18px));padding:4px max(4vw,18px) 16px;scrollbar-width:none;gap:14px}
 .grid.snap::-webkit-scrollbar{display:none}.grid.snap>*{scroll-snap-align:center}
 #hGrid .pc:nth-child(n+5){display:none}
@@ -1118,7 +1118,7 @@ const card=p=>`<article class="pc rv"><a class="pc-img" href="#p-${p.id}" aria-l
 <button class="fav${favs.has(p.id)?' on':''}" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favori : ${esc(p.n)}">${I.heart}</button><button class="fav cartb" data-add="${p.id}" aria-label="Ajouter au panier : ${esc(p.n)}">${I.bag}</button>${p.bd?`<span class="badge b-${p.bd}">${BADGE[p.bd]}</span>`:''}
 <div class="pc-b"><h3><a href="#p-${p.id}">${esc(p.n)}</a></h3><p class="pc-st${p.p?'':' so'}">${p.p?'En stock en boutique':'Sur commande'}</p>
 <div class="pc-row">${p.p?`<p class="price">${fmt(p.p)}</p>`:`<p class="price req">Prix sur demande</p>`}<a class="pc-buy" href="${waOne(p)}" target="_blank" rel="noopener">Commander ${I.arrow}</a></div></div></article>`;
-const secHead=(k,t,l,link)=>`<div class="head rv"><div><span class="kick">${k}</span><h2>${t}</h2>${l?`<p class="lead">${l}</p>`:''}</div>${link||''}</div>`;
+const secHead=(k,t,l,link)=>`<div class="head rv"><div><span class="kick">${k}</span>${t?`<h2>${t}</h2>`:''}${l?`<p class="lead">${l}</p>`:''}</div>${link||''}</div>`;
 const demo=`<div class="demo">${I.info}<span>Catalogue de démonstration : produits, marques, références, caractéristiques et prix sont des exemples à remplacer par les données réelles de MIZA LIGHT.</span></div>`;
 
 function heroSVG(){const dust=Array.from({length:14},(_,i)=>`<circle cx="${880+((i*53)%220)}" cy="${420+((i*71)%200)}" r="${1+i%3*.6}" fill="#ffe9bf" style="animation-delay:${-i*.7}s"/>`).join('');
@@ -1166,9 +1166,9 @@ return `<section class="hero" id="hero">${heroSVG()}<div class="shade"></div>
 <div class="cta"><a class="btn pri" href="#boutique">Découvrir nos produits ${I.arrow}</a><a class="btn light" href="#collections">Explorer nos collections</a></div></div>
 </section>
 <section class="feat"><div class="wrap"><div>${I.bulb}<span>Conseil personnalisé en boutique</span></div><div>${I.truck}<span>Livraison [zone de livraison]</span></div><div>${I.shield}<span>Garantie [durée] sur nos produits</span></div><div>${I.clock}<span>Ouvert [Lun – Sam · 9h30 – 20h00]</span></div></div></section>
-<section class="band" id="s-collections"><div class="wrap">${secHead('Nos collections','Éclairer, équiper, installer.','Choisissez un univers et découvrez nos luminaires, nos solutions LED et notre matériel électrique et industriel.',`<a class="lnk rv" href="#boutique">Toute la boutique ${I.arrow}</a>`)}
+<section class="band" id="s-collections"><div class="wrap">${secHead('Nos collections','','',`<a class="lnk rv" href="#boutique">Toute la boutique ${I.arrow}</a>`)}
 ${collGrid()}</div></section>
-<section class="band alt" id="s-top-selection"><div class="wrap">${secHead('Top sélection','Notre top sélection du moment.','Des pièces choisies dans chaque univers, à commander en un clic sur WhatsApp.',`<a class="lnk rv" href="#boutique">Voir tous les produits ${I.arrow}</a>`)}
+<section class="band alt" id="s-top-selection"><div class="wrap">${secHead('Top sélection','','',`<a class="lnk rv" href="#boutique">Voir tous les produits ${I.arrow}</a>`)}
 <div class="grid snap">${hot.map(card).join('')}</div></div></section>
 <section class="band" id="s-pourquoi-nous"><div class="wrap">${aboutBlock()}</div></section>
 <section class="band alt" id="s-contact"><div class="wrap">${contactBlock()}</div></section>`}
@@ -1188,7 +1188,7 @@ if(mode==='cat'){F.cats.add(catBy(key).k)}
 else if(mode==='col'){COLS.find(x=>x.k===key).cats.forEach(k=>F.cats.add(k))}
 else if(pendingQ){F.q=pendingQ;pendingQ=''}
 const brands=[...new Set(P.map(p=>p.b))].sort(), types=[...new Set(P.map(p=>p.t))].sort();
-return hd+`<section class="band" style="padding-top:44px"><div class="wrap"><div class="shop">
+return hd+`<section class="band" style="padding-top:18px"><div class="wrap"><div class="shop">
 <aside class="side" id="side" aria-label="Filtres"><div class="sh"><h3>Filtres</h3><button class="rs" data-reset>Réinitialiser</button><button class="ibtn x2" data-filters aria-label="Fermer les filtres">${I.close}</button></div>
 <div class="fs"><h5>Recherche</h5><input class="sinp" data-f="q" type="search" value="${esc(F.q)}" placeholder="Ex. : laiton, LED, câble…" aria-label="Rechercher dans le catalogue"></div>
 <div class="fs"><h5>Catégorie</h5><div class="cdd" id="cdd"><button type="button" class="cdd-b" data-cdd aria-expanded="false" aria-controls="cddP"><span id="cddL">Toutes les catégories</span>${I.chev}</button><div class="cdd-p" id="cddP"><div class="cdd-in">${CATS.map(c=>`<label class="cdd-o"><input type="checkbox" data-catck="${c.k}"><span>${c.n}</span></label>`).join('')}</div></div></div></div>
@@ -1224,12 +1224,12 @@ if(!p.imgs)$$('.gal .th button').forEach((b,i)=>{b.innerHTML=pimg(p,p.f[PV.v],i)
 
 /* Favoris */
 function favPage(){const l=P.filter(p=>favs.has(p.id));
-return plainHead('Favoris','Mes favoris',l.length?`${l.length} produit${l.length>1?'s':''} sélectionné${l.length>1?'s':''}. Ajoutez-les au panier pour les commander en une fois.`:'Votre sélection personnelle, toujours à portée de main.')+`<section class="band" style="padding-top:44px"><div class="wrap">${l.length?`<div class="tool"><span class="cnt">Enregistrés sur cet appareil</span><div class="r"><button class="btn ink sm" data-favall>${I.bag}Tout ajouter au panier</button></div></div><div class="grid g3">${l.map(card).join('')}</div>`:`<div class="empty">${I.heart}<h3>Aucun favori pour l’instant</h3><p>Touchez le cœur d’un produit pour le retrouver ici.</p><a class="btn pri" href="#boutique">Découvrir la boutique</a></div>`}</div></section>`}
+return plainHead('Favoris','Mes favoris',l.length?`${l.length} produit${l.length>1?'s':''} sélectionné${l.length>1?'s':''}. Ajoutez-les au panier pour les commander en une fois.`:'Votre sélection personnelle, toujours à portée de main.')+`<section class="band" style="padding-top:18px"><div class="wrap">${l.length?`<div class="tool"><span class="cnt">Enregistrés sur cet appareil</span><div class="r"><button class="btn ink sm" data-favall>${I.bag}Tout ajouter au panier</button></div></div><div class="grid g3">${l.map(card).join('')}</div>`:`<div class="empty">${I.heart}<h3>Aucun favori pour l’instant</h3><p>Touchez le cœur d’un produit pour le retrouver ici.</p><a class="btn pri" href="#boutique">Découvrir la boutique</a></div>`}</div></section>`}
 
 /* Panier */
 let CX={name:'',city:'',note:''};
 const plainHead=(e,t,d)=>`<section class="ph-hd plain"><div class="wrap"><span class="eyebrow">${e}</span><h1>${t}</h1>${d?`<p>${d}</p>`:''}</div></section>`;
-function cartPage(){return plainHead('Panier','Mon panier','Regroupez vos produits puis envoyez la commande complète sur WhatsApp.')+`<section class="band" style="padding-top:44px"><div class="wrap" id="cartWrap"></div></section>`}
+function cartPage(){return plainHead('Panier','Mon panier','Regroupez vos produits puis envoyez la commande complète sur WhatsApp.')+`<section class="band" style="padding-top:18px"><div class="wrap" id="cartWrap"></div></section>`}
 function drawCart(){const w=$('#cartWrap');if(!w)return;if(!cart.length){w.innerHTML=`<div class="empty">${I.bag}<h3>Votre panier est vide</h3><p>Ajoutez des produits depuis la boutique pour préparer votre commande.</p><a class="btn pri" href="#boutique">Découvrir la boutique</a></div>`;return}
 const t=total(),n=cart.reduce((a,l)=>a+l.q,0);
 w.innerHTML=`<div class="cart"><div>${cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><a class="im" href="#p-${p.id}">${pimg(p,p.f[l.v])}</a><div><h3><a href="#p-${p.id}">${esc(p.n)}</a></h3><p class="m">Réf. ${p.r}${p.f.length?' · '+fin(p,l.v):''}</p><p class="m" style="margin-top:4px">${p.p?fmt(p.p)+' l’unité (exemple)':'Prix sur demande'}</p></div>
@@ -1254,7 +1254,7 @@ else if(h==='panier'){html=cartPage();after=drawCart}
 else html=notFound();
 const wasHome=route==='home';route=isHome?'home':h;document.body.dataset.r=route;
 if(html!==undefined){view.innerHTML=html;view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');after&&after();reveal()}
-const sec=homeSec[h];if(isHome&&sec){{const jump=sm=>{const el=document.getElementById(sec);if(!el)return;const k=el.querySelector('.kick')||el,rv=k.closest('.rv');if(rv){rv.style.transition='none';rv.classList.add('in');void rv.offsetWidth}const H=$('#hdr'),gap=(innerWidth<=640?98:innerWidth<=760?110:140)-H.offsetHeight,vt=new DOMMatrix(getComputedStyle(view).transform).m42||0,y=k.getBoundingClientRect().top-vt+scrollY-H.getBoundingClientRect().bottom-gap;if(rv)requestAnimationFrame(()=>rv.style.transition='');window.scrollTo({top:Math.max(0,y),behavior:sm?'smooth':'auto'})};const sm=wasHome&&!reduce;requestAnimationFrame(()=>jump(sm))}}else if(isHome&&wasHome&&html===undefined)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});else window.scrollTo(0,0);
+const sec=homeSec[h];if(isHome&&sec){{const jump=sm=>{const el=document.getElementById(sec);if(!el)return;const k=el.querySelector('.kick')||el,rv=k.closest('.rv');if(rv){rv.style.transition='none';rv.classList.add('in');void rv.offsetWidth}const H=$('#hdr'),vt=new DOMMatrix(getComputedStyle(view).transform).m42||0,y=Math.round(el.getBoundingClientRect().top-vt+scrollY-H.getBoundingClientRect().bottom);if(rv)requestAnimationFrame(()=>rv.style.transition='');window.scrollTo({top:Math.max(0,y),behavior:sm?'smooth':'auto'});return Math.max(0,y)};const sm=wasHome&&!reduce;requestAnimationFrame(()=>{jump(sm);const fix=()=>{const el=document.getElementById(sec);if(!el||location.hash.slice(1)!==h)return;const d=el.getBoundingClientRect().top-$('#hdr').getBoundingClientRect().bottom;if(Math.abs(d)>1)window.scrollTo({top:Math.round(scrollY+d),behavior:'auto'})};[sm?900:250,1600].forEach(ms=>setTimeout(fix,ms))})}}else if(isHome&&wasHome&&html===undefined)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});else window.scrollTo(0,0);
 $$('.nav a').forEach(a=>a.classList.toggle('act',a.dataset.n===nav));closeMenu();onScroll();fitCC()}
 function fitHero(){const s=$('#hScene');if(!s)return;const m=innerWidth<760;s.setAttribute('viewBox',m?'620 120 720 900':'0 0 1440 900');s.setAttribute('preserveAspectRatio',m?'xMidYMin slice':'xMaxYMid slice')}
 addEventListener('resize',fitHero);
